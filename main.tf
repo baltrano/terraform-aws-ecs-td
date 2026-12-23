@@ -46,14 +46,7 @@ memory                     = 4096
     }
   ])
 
- network_configurations {
-    subnets          = data.aws_subnets.default.ids
-    assign_public_ip = true
-    security_groups = [aws_security_group.this.id]
-  }
-}
-
-
+ 
 
 
 resource "aws_ecs_service" "this" {
