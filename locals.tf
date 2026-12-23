@@ -1,6 +1,6 @@
 local {
     tags = {
-     Name - "td-name"
+     Name = "td-name"
      ManagedBy = "DevOps"
     }
 }
