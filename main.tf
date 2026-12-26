@@ -26,10 +26,10 @@ resource "aws_security_group" "this" {
 
 resource "aws_ecs_task_definition" "service" {
   family = "service"
-  requires_compatibilities = ["FARGATE"]
-  network_mode             = "awsvpc"
-cpu                        = 2048
-memory                     = 4096
+  requires_compatibilities   = ["FARGATE"]
+  network_mode               = "awsvpc"
+  cpu                        = 2048
+  memory                     = 4096
   container_definitions = jsonencode([
     {
       name      = "first"
@@ -52,7 +52,7 @@ memory                     = 4096
 
 resource "aws_ecs_service" "this" {
   name            = "wordpress-service"
-  cluster         = var_cluster
+  cluster         = aws_ecs_cluster.main.id
   task_definition = aws_ecs_task_definition.service.arn
   desired_count   = 1
   launch_type     = "FARGATE"
