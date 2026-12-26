@@ -52,7 +52,7 @@ resource "aws_ecs_task_definition" "service" {
 
 resource "aws_ecs_service" "this" {
   name            = "wordpress-service"
-  cluster         = aws_ecs_cluster.main.id
+  cluster         = var.cluster
   task_definition = aws_ecs_task_definition.service.arn
   desired_count   = 1
   launch_type     = "FARGATE"
